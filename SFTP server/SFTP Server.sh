@@ -1,4 +1,6 @@
 
+#  user "svc-vcf-bck" dans le groupe "sftpbackup"
+
 
 #create sftp dir
 mkdir /sftp
@@ -20,11 +22,14 @@ sudo passwd svc-vcf-bck
 
 
 # Create the base chroot folder and backups subdirectory
+sudo mkdir -p /sftp/svc-vcf-bck/
 sudo mkdir -p /sftp/svc-vcf-bck/backups
 
 # Set root ownership on the base chroot directories (mandatory for chroot to work)
-sudo chown root:root /sftp /sftp/svc-vcf-bck
-sudo chmod 755 /sftp /sftp/svc-vcf-bck
+sudo chown root:root /sftp 
+sudo chmod 755 /sftp 
+sudo chown root:root /sftp/svc-vcf-bck
+sudo chmod 755 /sftp/svc-vcf-bck
 
 # Give the SFTP user ownership of the backups directory
 sudo chown svc-vcf-bck:sftpbackup  /sftp/svc-vcf-bck/backups
